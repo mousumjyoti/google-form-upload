@@ -1,0 +1,31 @@
+[
+  {
+    "question": "What is the result of 2 + 2?",
+    "options": ["3", "4", "5", "6"],
+    "correctAnswer": "4",
+    "points": 1
+  },
+  {
+    "question": "Which programming language is known as the 'mother of all languages'?",
+    "options": ["C", "Python", "Java", "Assembly"],
+    "correctAnswer": "C",
+    "points": 2
+  },
+  {
+    "question": "What does CSS stand for?",
+    "options": [
+      "Creative Style Sheets",
+      "Cascading Style Sheets",
+      "Computer Style Sheets",
+      "Colorful Style Sheets"
+    ],
+    "correctAnswer": "Cascading Style Sheets",
+    "points": 1
+  },
+  {
+    "question": "Which company developed the React framework?",
+    "options": ["Google", "Microsoft", "Meta", "Amazon"],
+    "correctAnswer": "Meta",
+    "points": 1
+  }
+]
