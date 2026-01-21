@@ -183,6 +183,8 @@ function App() {
     setMcqs(mcqs.map(m => m.id === id ? { ...m, ...updates } : m));
   };
 
+  const sanitize = (text: string) => text.replace(/[\r\n]+/g, ' ').trim();
+
   const createGoogleForm = async () => {
     if (!accessToken) return;
     setIsProcessing(true);
@@ -198,8 +200,8 @@ function App() {
         },
         body: JSON.stringify({
           info: {
-            title: formConfig.title,
-            documentTitle: formConfig.title
+            title: sanitize(formConfig.title),
+            documentTitle: sanitize(formConfig.title)
           }
         })
       });
@@ -208,19 +210,15 @@ function App() {
       if (!createResponse.ok) throw new Error(formData.error?.message || 'Failed to create form');
 
       const formId = formData.formId;
-      setFormUrl(`https://docs.google.com/forms/d/${formId}/edit`);
 
       // 2. Add description and convert to Quiz
-      // Note: Conversion to quiz requires updating settings which might be tricky in one go.
-      // We'll focus on adding questions first.
-
       setStatus({ type: 'info', message: 'Adding questions...' });
 
       const requests = [
         // Update form description
         {
           updateFormInfo: {
-            info: { description: formConfig.description },
+            info: { description: sanitize(formConfig.description) },
             updateMask: 'description'
           }
         },
@@ -235,19 +233,19 @@ function App() {
         ...mcqs.map((mcq, index) => ({
           createItem: {
             item: {
-              title: mcq.question,
+              title: sanitize(mcq.question),
               questionItem: {
                 question: {
                   required: true,
                   grading: {
                     pointValue: mcq.points,
                     correctAnswers: {
-                      answers: [{ value: mcq.correctAnswer }]
+                      answers: [{ value: sanitize(mcq.correctAnswer) }]
                     }
                   },
                   choiceQuestion: {
                     type: 'RADIO',
-                    options: mcq.options.map(opt => ({ value: opt }))
+                    options: mcq.options.map(opt => ({ value: sanitize(opt) }))
                   }
                 }
               }
@@ -271,6 +269,7 @@ function App() {
         throw new Error(batchError.error?.message || 'Failed to add questions');
       }
 
+      setFormUrl(`https://docs.google.com/forms/d/${formId}/edit`);
       setStatus({ type: 'success', message: 'Form created successfully!' });
       setCurrentStep(3);
     } catch (err: any) {
